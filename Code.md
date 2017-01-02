@@ -33,6 +33,7 @@ In the instructions below, unless otherwise stated, whenever a value given in ru
 ## List of instructions
 
 1. <a href="#walk">walk</a>
+1. <a href="#walkc">walkc</a>
 1. <a href="#turn">turn</a>
 1. <a href="#jmp">jmp</a>
 1. <a href="#pickdrop">pickup, drop</a>
@@ -60,6 +61,18 @@ If `direction` is omitted, then the bot will walk in the direction it is facing.
 In this command the order of the parameters may be switched, but in most other commands this won't work.
 
 ==========================
+<a name="walkc" />
+### `walkc address direction`
+
+The bot turns to `direction`, walks until it finds an obstacle and then stores the number of steps walked in the register given by `address`. The argument `direction` is optional, and if omitted the bot will keep facing the same direction.
+
+#### Examples
+    walkc 0 up
+    pickup up
+    walk [0] down
+With this code the bot will walk north until finding an obstacle, pick it up, and then return to the same position.
+
+==========================
 <a name="turn" />
 ### `turn direction`
 
@@ -82,11 +95,26 @@ The next code line executed will be the line labeled with `label_id` equal to `l
     jmp lp
 This code will make the bot walk endlessly in a 2x2 square, in counterclockwise direction.
 
+    # Advanced Example
+    func: walkc 1
+    turn clock
+    turn clock
+    walk [1]
+    turn clock
+    turn clock
+    jmp [0]
+    ...
+    ...
+    mov 111 0
+    jmp func
+    111: # continue
+In this example, jumping to `func` will store in the register #1 the number of steps you can walk forward until hitting something, using the register #0 as a "return position". Jumping to this label may be seen as a simple function, since it can be called from anywhere and will return to where it was called.
+
 ==========================
 <a name="pickdown" />
 ### `pickup direction`
 
-The bot will first turn to `direction`, and then pickup the object on the tile it is facing. Thr argument `direction` is optional, and if omitted the bot will keep facing the same direction.
+The bot will first turn to `direction`, and then pickup the object on the tile it is facing. The argument `direction` is optional, and if omitted the bot will keep facing the same direction.
 
 If the bot tries to pick up an invalid object or its inventory is already full, you will get a `Runtime Error`.
 
