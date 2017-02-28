@@ -185,7 +185,7 @@ This code reads values from the console on the left, and writes them, doubled, t
 <a name="condjmps" />
 ### `jgt value1 value2 label`
 
-If `value1` is greater than `value2`, then the next line executed will be the one with `label_id` equal to `label`. That is, if `value1` is greater than `value2`, this instruction will be the same as `jmp label`, otherwise, it will be the same as `nop`.
+If `value1` is greater than `value2`, then the next line executed will be the one with `label_id` equal to `label`. That is, if `value1` is greater than `value2`, this instruction will be the same as `jmp label`, otherwise, it will do nothing.
 Everything said about <a href="#jmp">`jmp`</a> also applies here.
 
 The other commands work exactly like this, except the condition to jump is different. Here is the list of all conditional jumps:
