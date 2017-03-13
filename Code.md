@@ -95,6 +95,10 @@ The next code line executed will be the line labeled with `label_id` equal to `l
     jmp lp
 This code will make the bot walk endlessly in a 2x2 square, in counterclockwise direction.
 
+    mov 5 0
+    jmp [0]
+This code will jump to label 5, but if register #0 had a different value it would change to a different label.
+
     # Advanced Example
     func: walkc 1
     turn clock
@@ -118,9 +122,12 @@ The bot will first turn to `direction`, and then pickup the object on the tile i
 
 If the bot tries to pick up an invalid object or its inventory is already full, you will get a `Runtime Error`.
 
+#### Note
+It is possible to pick up paint from a paint container by having an empty bucket on your inventory and using pickup on the paint container.
+
 ### `drop direction`
 
-Analogous to `pickup`, but the bot will drop the object it is currently holding.
+Analogous to `pickup`, but the bot will drop the object it is currently holding in the given direction, or in front of it if no direction is given.
 
 If the bot tries to drop the object in an invalid position or its inventory is empty, you will get a `Runtime Error`.
 
@@ -129,6 +136,9 @@ If the bot tries to drop the object in an invalid position or its inventory is e
     walk 1 down
     drop
 This code will pickup an object from the north and drop it 3 blocks down from where it was.
+
+#### Note
+Dropping a bucket with water will also drop the bucket. Dropping a bucket with paint will only paint the tile in the chosen direction, and keep an empty bucket on your inventory.
 
 ==========================
 <a name="addsub" />
@@ -162,7 +172,7 @@ Stores `value` in the register given by `address`. Notice that this is just a fa
 
 The bot turns to `direction` and then reads one number from the console<sup>1</sup> it is facing, and stores it in the register given by `address`. The `direction` argument is optional, and if omitted the bot will read from the console in front of it.
 
-If there are no more numbers on the console, you will get a `Runtime Error`.
+Reading a number removes it from the console. If there are no more numbers on the console, you will get a `Runtime Error`.
 
 <sup>1</sup> Consoles are the big colorful computer objects in the room.
 
@@ -175,6 +185,10 @@ Notice that it is different than `read` because it receives a value and not an a
 If the the number is invalid (depends on the puzzle), you will get a `Runtime Error`.
 
 #### Examples
+    write 12 right
+    write [12] left
+This code writes 12 to the console on the right, then the content in register #12 to the console on the left.
+
     label: read 1 left
     add [1] [1] 1
     write [1] right
