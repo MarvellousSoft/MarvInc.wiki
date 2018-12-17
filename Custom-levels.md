@@ -33,7 +33,7 @@ Custom levels should be installed in MarvInc's local user directory
 under the `custom` subdirectory.
 
 Binary distribution|Local user directory
-----------------------------------------
+-------------------|--------------------
 LÖVE2D (Linux)|`/home/user/.local/share/love/marvellous`
 AppImage (Linux)|`/home/user/.local/share/marvellous`
 Windows XP|`C:\Documents and Settings\user\Application Data\marvellous`
