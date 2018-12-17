@@ -24,6 +24,8 @@ contributor.
          - [Container](#container)
          - [Console](#console)
          - [Emitter](#emitter)
+      + [Game](#game)
+      + [Bot](#bot)
 
 # Installing a custom level
 
