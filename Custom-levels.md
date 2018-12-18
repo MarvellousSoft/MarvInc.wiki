@@ -41,7 +41,7 @@ Windows Vista, 7, 8, 10|`C:\Users\user\AppData\Roaming\marvellous`
 Mac|`/Users/user/Library/Application Support/marvellous/`
 
 From now on we assume the alias `/` as the local user directory. So
-`/saves` is the same as `~/user/.local/share/marvellous/saves` on the
+`/saves` is the same as `~/.local/share/marvellous/saves` on the
 AppImage distribution.
 
 Custom levels are directories inside `/custom`. Every custom level
