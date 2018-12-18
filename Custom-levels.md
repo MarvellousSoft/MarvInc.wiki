@@ -60,7 +60,7 @@ unsent emails.
 # Creating your own level
 
 As mentioned in the previous section, a custom level is a directory
-inside `/custom/` containing the following files:
+inside `/custom` containing the following files:
 
 1. `email.lua` - a script for triggering emails
 2. `level.lua` - the level script
@@ -78,31 +78,31 @@ email, or through the Puzzle List tab.
 
 Mailing in the `email.lua` script is done through the `Email` class.
 
-```
+```lua
 Email
-  # Fields
-    Email.Title - The email title (string)
-    Email.Text - The email body (string)
-    Email.Authors - The email author (string)
-  # Methods
-    Email:new() - Creates a new Email object
-    Email:Attach(key) - Attaches an image to the email
-    Email:Portrait(key) - The email author's portrait
-    Email:SetMain(bool) - Whether this email should contain a reply button to start the puzzle
-    Email:SetDeletable(bool) - Whether this email should be deletable
+  -- Fields
+    Email.Title   -- The email title (string)
+    Email.Text    -- The email body (string)
+    Email.Authors -- The email author (string)
+  -- Methods
+    Email:new()              -- Creates a new Email object
+    Email:Attach(key)        -- Attaches an image to the email
+    Email:Portrait(key)      -- The email author's portrait
+    Email:SetMain(bool)      -- Whether this email should contain a reply button to start the puzzle
+    Email:SetDeletable(bool) -- Whether this email should be deletable
 ```
 
 To attach an image to the email body, or to add a portrait, you must
 first import the image into the game's database.
 
-```
-Import:Image(key, path) - Imports an image in path and attributes to key
+```lua
+Import:Image(key, path) -- Imports an image in path and attributes to key
 ```
 
 All paths should be relative to the custom level directory. So we'd have
 something like this:
 
-```
+```lua
 mail = Email:new()
 Import:Image("portrait", "assets/portrait.png")
 mail:Portrait("portrait")
@@ -118,8 +118,7 @@ level_name
     └── portrait.png
 ```
 
-A sample email script can be found in our..
-[repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level).
+A sample email script can be found in our [repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level).
 
 ## Level script
 
@@ -136,24 +135,24 @@ To set the puzzle's meta information, such as puzzle name, ID, number of
 available lines of code, memory or objective, we have to modify the
 values in the `Meta` namespace.
 
-```
+```lua
 Meta
-  # Fields
-    Meta.Name - puzzle name (string)
-    Meta.ID - puzzle ID (string)
-    Meta.Lines - number of lines code available to player (int)
-    Meta.Memory - number of registers available to player (int)
-    Meta.Info - extra puzzle information, such as tips or additional objectives (string)
+  -- Fields
+    Meta.Name   -- puzzle name (string)
+    Meta.ID     -- puzzle ID (string)
+    Meta.Lines  -- number of lines code available to player (int)
+    Meta.Memory -- number of registers available to player (int)
+    Meta.Info   -- extra puzzle information, such as tips or additional objectives (string)
 ```
 
 The `Objective` namespace is in charge of displaying and keeping track
 of the puzzle's goals.
 
-```
+```lua
 Objective
-  # Fields
-    Objective.Text - objective text displayed in the Info tab (string)
-    Objective.Check - function keeping track of objectives, returns true if all goals are met (function() bool)
+  -- Fields
+    Objective.Text  -- objective text displayed in the Info tab (string)
+    Objective.Check -- function keeping track of objectives, returns true if all goals are met (function() bool)
 ```
 
 ### Importing assets
@@ -162,12 +161,12 @@ Just like in `email.lua`, we may want to import images to be used in our
 levels. We do this by using the `Import` class. It is a bit different
 than its `email.lua` counterpart, as it contains two additional methods.
 
-```
+```lua
 Import
-  # Methods
-    Import:Image(key, path) - imports image path as key
-    Import:Sprite(key, n, path) - imports a spritesheet with n frames from path as key
-    Import:Tile(key, path) - imports a tile image path as key
+  -- Methods
+    Import:Image(key, path)     -- imports image path as key
+    Import:Sprite(key, n, path) -- imports a spritesheet with n frames from path as key
+    Import:Tile(key, path)      -- imports a tile image path as key
 ```
 
 ### The Floor Layer
@@ -175,20 +174,20 @@ Import
 The map is drawn from a block of text. The `Floor` class takes care of
 generating the floor tiles.
 
-```
+```lua
 Floor
-  # Fields
-    Floor.L - the floor layer as a string representation (string)
-  # Methods
-    Floor:Register(key, char) - registers a character as a tile
-    Floor:PlaceAt(key, x, y) - places a tile at position (x, y)
+  -- Fields
+    Floor.L -- the floor layer as a string representation (string)
+  -- Methods
+    Floor:Register(key, char) -- registers a character as a tile
+    Floor:PlaceAt(key, x, y)  -- places a tile at position (x, y)
 ```
 
 The floor layer `Floor.L` is represented as a single string of
 characters, where each character position `i` is the position `(i %
 ROWS, i / COLS)` in the actual map. As an example:
 
-```
+```lua
 Floor.L = "....................."..
           "....................."..
           "......*.......*......"..
@@ -216,7 +215,7 @@ The above floor layer is a valid map. It must always contain 441
 characters. Each character in the floor layer may represent a different
 floor tile through `Floor:Register`.
 
-```
+```lua
 Floor:Register("white_floor", '.')
 Floor:Register("red_tile", '*')
 Floor:Register("green_tile", '@')
@@ -226,7 +225,7 @@ Floor:Register("blue_tile", '=')
 Alternatively, one may place specific tiles by giving their position
 through the `Floor:PlaceAt` method.
 
-```
+```lua
 Floor:PlaceAt("blood_splat_1", 0, 0)
 Floor:PlaceAt("blood_splat_2", ROWS-1, COLS-1)
 ```
@@ -241,19 +240,19 @@ drawn.
 
 Invisible walls are created through the `InvWall` class.
 
-```
+```lua
 InvWall
-  # Fields
-    InvWall.L - a representation of the invisible walls (string)
-  # Methods
-    InvWall:Wall(x, y) - create an invisible wall at (x, y)
-    InvWall:NoWall(x, y) - clear (x, y) of any invisible wall
+  -- Fields
+    InvWall.L -- a representation of the invisible walls (string)
+  -- Methods
+    InvWall:Wall(x, y)   -- create an invisible wall at (x, y)
+    InvWall:NoWall(x, y) -- clear (x, y) of any invisible wall
 ```
 
 Just like the floor layer, we represent invisible walls through a
 string.
 
-```
+```lua
 InvWall.L = "000000000000000000000"..
             "000111111111111111000"..
             "000100000000000001000"..
@@ -285,18 +284,18 @@ invisible wall at the indicated position.
 The objects layer `Objects.L` works in a similar fashion to the floor
 layer.
 
-```
+```lua
 Objects
-  # Fields
-    Objects.L - the objects layer as a string representation (string)
-  # Methods
-    Objects:Register(obj, char) - registers a character as an object
-    Objects:PlaceAt(obj, x, y) - places an object at position (x, y)
+  -- Fields
+    Objects.L -- the objects layer as a string representation (string)
+  -- Methods
+    Objects:Register(obj, char) -- registers a character as an object
+    Objects:PlaceAt(obj, x, y)  -- places an object at position (x, y)
 ```
 
 The objects layer:
 
-```
+```lua
 Objects.L = "---------------------"..
             "---------------------"..
             "---------------------"..
