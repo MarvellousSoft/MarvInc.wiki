@@ -378,7 +378,7 @@ DeadSwitch(bg, key_on, d, c, img_off, bckt)
 #### Lava
 
 ```
-// Lava. It behaves just like real-world lava, in that if you throw water or paint in it, it
+// Lava. It behaves just like real-world lava, in that if you throw water in it, it
 // instantly becomes a solid piece of rock. Lava is a DeadSwitch triggered by water.
 Lava()
 ```
