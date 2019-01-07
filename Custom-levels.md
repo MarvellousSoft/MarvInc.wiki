@@ -1,4 +1,6 @@
-Custom levels are puzzles made by the community. MarvInc allows for easy
+**Note: Custom levels are still WIP in MarvInc and the API may change in a non-retrocompatible way until we release it as stable**
+
+Custom levels are puzzles made by the community. Marvellous Inc allows for easy
 level creation through the [Lua language](http://lua.org/). This guide
 aims to cover two main topics: how to install a user-made level from the
 end user's perspective, and how to create your own level as a community
@@ -6,7 +8,8 @@ contributor.
 
 # Table of Contents
 
-- [Installing a custom level](#installing-a-custom-level)
+- [Downloading a Steam Workshop level](#downloading-a-steam-workshop-level)
+- [Manually installing a custom level](#manually-installing-a-custom-level)
 - [Creating your own level](#creating-your-own-level)
    * [Email script](#email-script)
    * [Level script](#level-script)
@@ -26,8 +29,13 @@ contributor.
          - [Emitter](#emitter)
       + [Game](#game)
       + [Bot](#bot)
+- [Uploading a level to Steam Workshop](#uploading-a-level-to-steam-workshop)
 
-# Installing a custom level
+# Downloading a Steam Workshop level
+
+To download a Steam workshop level, simply subscribe to it in our Workshop page. Then, once the download is complete, the level should show up in the Puzzle List tab under "Steam Workshop" in the [custom] section.
+
+# Manually installing a custom level
 
 Custom levels should be installed in MarvInc's local user directory
 under the `custom` subdirectory.
@@ -451,3 +459,27 @@ Bot
     Bot.Position - a table containing the initial position of the bot {x, y} (table)
     Bot.Orientation - one of the following: "WEST", "NORTH", "EAST", "SOUTH" (string)
 ```
+
+# Uploading a level to Steam Workshop
+
+This only works in the Steam version of the game. To upload a level to Steam Workshop, it must be a level you created inside the `/custom` directory.
+You **must** create a `workshop.ini` file, this information will be used to upload your level to Steam.
+
+```ini
+[info]
+; Workshop item title
+title=Test Workshop Item
+; strings must be single lines, so simple "\n" are replaced with new lines.
+description=Pretty nice level.\nSecond line.
+; This is optional. It will be the preview image for you level.
+preview=j42.png
+; If you provide an id, it will replace the workshop item. If you do not, a new item will be created and this file will be updated with the correct id, so subsequent uploads will be to the same workshop item.
+; If id is set, then title and description are optional, and will replace the current title and description if they're different.
+;id=4815162342
+```
+
+`workshop.ini` will look like this. You need to provide a title and a description, also an optional preview image. **Don't forget** `[info]` at the top.
+
+If this is the first time you're uploading this level, do not provide an `id`. This will be created for you and written in your `workshop.ini` file, and subsequent uploads will use that ID.
+
+A sample `workshop.ini` can be found in our [repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level).
