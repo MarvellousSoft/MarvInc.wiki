@@ -84,36 +84,22 @@ on emails. And this shouldn't be any different for custom levels. Custom
 puzzles in MarvInc may be played either by replying the level's main
 email, or through the Puzzle List tab.
 
-Mailing in the `email.lua` script is done through the `Email` class.
+Mailing in the `email.lua` script is done through the `Email` namespace.
 
 ```lua
 Email
-  -- Fields
-    Email.Title   -- The email title (string)
-    Email.Text    -- The email body (string)
-    Email.Authors -- The email author (string)
-  -- Methods
-    Email:new()              -- Creates a new Email object
-    Email:Attach(key)        -- Attaches an image to the email
-    Email:Portrait(key)      -- The email author's portrait
-    Email:SetMain(bool)      -- Whether this email should contain a reply button to start the puzzle
-    Email:SetDeletable(bool) -- Whether this email should be deletable
-```
-
-To attach an image to the email body, or to add a portrait, you must
-first import the image into the game's database.
-
-```lua
-Import:Image(key, path) -- Imports an image in path and attributes to key
+  Email.SetTitle(str)       -- Sets the email title (string)
+  Email.SetText(str)        -- Sets the email body (string)
+  Email.SetAuthors(str)     -- Sets the email author (string)
+  Email.SetAttachment(path) -- Sets the image attached to the email (path=string)
+  Email.SetPortrait(path)   -- Sets the email author's portrait (path=string)
 ```
 
 All paths should be relative to the custom level directory. So we'd have
 something like this:
 
 ```lua
-mail = Email:new()
-Import:Image("portrait", "assets/portrait.png")
-mail:Portrait("portrait")
+Email.SetPortrait("assets/portrait.png")
 ```
 
 With our custom level directory tree:
