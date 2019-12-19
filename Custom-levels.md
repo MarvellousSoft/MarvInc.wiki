@@ -319,7 +319,7 @@ constructors.
 // A Bucket. Stores liquid dropable content.
 Bucket {
     content - initial content of this bucket ['paint', 'water', 'empty']
-    color   - color of contents ['white', 'black', ...]
+    color   - color of contents ['white', 'black', ...] (optional)
 }
 ```
 
@@ -340,7 +340,7 @@ Lava {}
 Console {
     color - console color
     type  - type of console ['input', 'output', 'IO']
-    preview_numbers - how many numbers in the console to preview
+    preview_numbers - how many numbers in the console to preview (optional, defaults to 3)
     data - console input data (when type is 'output', data must be nil or not specified)
     dir - console's orientation ['north', 'east', 'south', 'west']
 }
