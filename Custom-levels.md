@@ -76,6 +76,9 @@ inside `/custom` containing the following files:
 
 We now separately describe each script at a time.
 
+A sample level and email script can be found in our [repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level) with good documentation on how to start up.
+Also browse [this directory](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/examples) for some more level examples, they contain copies of our own levels, but using the custom level API.
+
 ## Email script
 
 The email script is in charge of handling the email side of the custom
@@ -112,7 +115,7 @@ level_name
     └── portrait.png
 ```
 
-A sample email script can be found in our [repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level) with more detailed information.
+
 
 ## Level script
 
@@ -120,8 +123,7 @@ The level script handles the puzzle's logic. It is a bit more complex
 than the email script, but follows the same structure as `email.lua`.
 
 We describe each namespace and class available in the `level.lua`
-script. For more details and information, see the sample level script in
-our [repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level).
+script.
 
 ### Meta and Objective
 
