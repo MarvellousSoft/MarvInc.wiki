@@ -166,7 +166,7 @@ Floor
   -- Functions
     Floor.SetAll(str)         -- fills the floor with the given tiles
     Floor.Register(key, char) -- registers a character as a tile
-    Floor.PlaceAt(char, x, y)  -- places a tile of character type char at position (x, y)
+    Floor.PlaceAt(char, x, y) -- places a tile of character type char at position (x, y)
 ```
 
 The floor layer is represented as a single string of
@@ -276,7 +276,7 @@ Objects
   -- Functions
     Objects.SetAll(str)         -- the objects layer as a string representation (string)
     Objects.Register(obj, char) -- registers a character as an object
-    Objects.PlaceAt(obj, x, y)  -- places an object at position (x, y)
+    Objects.PlaceAt(char, x, y) -- places an object of character type char at position (x, y)
 ```
 
 The objects layer:
@@ -317,9 +317,11 @@ constructors.
 // A Bucket. Stores liquid dropable content.
 Bucket {
     content - initial content of this bucket ['paint', 'water', 'empty']
-    color   - color of contents [see /classes/color for a list of colors]
+    color   - color of contents ['white', 'black', ...]
 }
 ```
+
+See [here](https://github.com/MarvellousSoft/MarvInc/blob/dev/marv/lparser/parser.lua#L131) for a complete list of colors.
 
 #### Lava
 
@@ -356,11 +358,11 @@ Wall {
 The bot's starting position and orientation can be set through the `Bot`
 namespace.
 
-```
+```lua
 Bot
   -- Functions
-    Bot.SetPosition(x, y) - a table containing the initial position of the bot {x, y} (pair of int)
-    Bot.SetOrientation(o) - one of the following: "WEST", "NORTH", "EAST", "SOUTH" (string)
+    Bot.SetPosition(x, y) -- a table containing the initial position of the bot {x, y} (pair of int)
+    Bot.SetOrientation(o) -- one of the following: 'north', 'east', 'south' or 'west' (string)
 ```
 
 # Uploading a level to Steam Workshop
