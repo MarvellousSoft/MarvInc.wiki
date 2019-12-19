@@ -81,7 +81,7 @@ We now separately describe each script at a time.
 The email script is in charge of handling the email side of the custom
 level. The attentive reader may have noticed that MarvInc relies heavily
 on emails. And this shouldn't be any different for custom levels. Custom
-puzzles in MarvInc may be played either by replying the level's main
+puzzles in MarvInc may be played either by replying the level's
 email, or through the Puzzle List tab.
 
 Mailing in the `email.lua` script is done through the `Email` namespace.
@@ -112,7 +112,7 @@ level_name
     └── portrait.png
 ```
 
-A sample email script can be found in our [repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level).
+A sample email script can be found in our [repo](https://github.com/MarvellousSoft/MarvInc/tree/dev/marv/lparser/sample_level) with more detailed information.
 
 ## Level script
 
@@ -131,97 +131,91 @@ values in the `Meta` namespace.
 
 ```lua
 Meta
-  -- Fields
-    Meta.Name   -- puzzle name (string)
-    Meta.ID     -- puzzle ID (string)
-    Meta.Lines  -- number of lines code available to player (int)
-    Meta.Memory -- number of registers available to player (int)
-    Meta.Info   -- extra puzzle information, such as tips or additional objectives (string)
-```
-
-The `Objective` namespace is in charge of displaying and keeping track
-of the puzzle's goals.
-
-```lua
-Objective
-  -- Fields
-    Objective.Text  -- objective text displayed in the Info tab (string)
-    Objective.Check -- function keeping track of objectives, returns true if all goals are met (function() bool)
+  -- Functions
+    Meta.SetName           -- puzzle name (string)
+    Meta.SetRoomName       -- puzzle ID (string)
+    Meta.SetLines          -- number of lines of code available to player (int)
+    Meta.SetMemory         -- number of registers available to player (int)
+    Meta.SetTestCount      -- number of tests to run (int)
+    Meta.SetObjectiveText  -- objective puzzle information (list of strings)
+    Meta.SetExtraInfo      -- extra puzzle information, such as tips or additional objectives (list of strings)
+    Meta.SetOnStart        -- function to run once level has loaded (func)
+    Meta.SetCompletedPopup -- popup shown on level completion (table)
+    Meta.SetObjectiveCheck -- function that checks for objective completion (func)
 ```
 
 ### Importing assets
 
 Just like in `email.lua`, we may want to import images to be used in our
-levels. We do this by using the `Import` class. It is a bit different
-than its `email.lua` counterpart, as it contains two additional methods.
+levels. We do this by using the `Import` namespace.
 
 ```lua
 Import
-  -- Methods
-    Import:Image(key, path)     -- imports image path as key
-    Import:Sprite(key, n, path) -- imports a spritesheet with n frames from path as key
+  -- Functions
+    Import.Image(key, path)     -- imports image path as key
     Import:Tile(key, path)      -- imports a tile image path as key
 ```
 
 ### The Floor Layer
 
-The map is drawn from a block of text. The `Floor` class takes care of
+The map is drawn from a block of text. The `Floor` namespace takes care of
 generating the floor tiles.
 
 ```lua
 Floor
-  -- Fields
-    Floor.L -- the floor layer as a string representation (string)
-  -- Methods
-    Floor:Register(key, char) -- registers a character as a tile
-    Floor:PlaceAt(key, x, y)  -- places a tile at position (x, y)
+  -- Functions
+    Floor.SetAll(str)         -- fills the floor with the given tiles
+    Floor.Register(key, char) -- registers a character as a tile
+    Floor.PlaceAt(char, x, y)  -- places a tile of character type char at position (x, y)
 ```
 
-The floor layer `Floor.L` is represented as a single string of
+The floor layer is represented as a single string of
 characters, where each character position `i` is the position `(i %
 ROWS, i / COLS)` in the actual map. As an example:
 
 ```lua
-Floor.L = "....................."..
-          "....................."..
-          "......*.......*......"..
-          "......***...***......"..
-          "......*..*.*.**......"..
-          "......*...*...*......"..
-          "......*.......*......"..
-          "....................."..
-          ".......@..@..@......."..
-          "........@.@.@........"..
-          "......@@@@@@@@@......"..
-          "........@.@.@........"..
-          ".......@..@..@......."..
-          "....................."..
-          "......=========......"..
-          "..........=.........."..
-          "..........=.........."..
-          "..........=.........."..
-          "..........=.........."..
-          "......=========......"..
-          "....................."
+Floor.SetAll("....................."..
+             "....................."..
+             "......*.......*......"..
+             "......***...***......"..
+             "......*..*.*.**......"..
+             "......*...*...*......"..
+             "......*.......*......"..
+             "....................."..
+             ".......@..@..@......."..
+             "........@.@.@........"..
+             "......@@@@@@@@@......"..
+             "........@.@.@........"..
+             ".......@..@..@......."..
+             "....................."..
+             "......=========......"..
+             "..........=.........."..
+             "..........=.........."..
+             "..........=.........."..
+             "..........=.........."..
+             "......=========......"..
+             ".....................")
 ```
 
 The above floor layer is a valid map. It must always contain 441
 characters. Each character in the floor layer may represent a different
-floor tile through `Floor:Register`.
+floor tile through `Floor.Register`.
 
 ```lua
-Floor:Register("white_floor", '.')
-Floor:Register("red_tile", '*')
-Floor:Register("green_tile", '@')
-Floor:Register("blue_tile", '=')
+Floor.Register("white_floor", '.')
+Floor.Register("red_tile", '*')
+Floor.Register("green_tile", '@')
+Floor.Register("blue_tile", '=')
 ```
 
 Alternatively, one may place specific tiles by giving their position
 through the `Floor:PlaceAt` method.
 
 ```lua
-Floor:PlaceAt("blood_splat_1", 0, 0)
-Floor:PlaceAt("blood_splat_2", ROWS-1, COLS-1)
+Floor.Register("blood_splat_1", 'b')
+Floor.Register("blood_splat_2", 'd')
+Floor.PlaceAt('b', 0, 0)
+Floor.PlaceAt('d', ROWS-1, COLS-1)
 ```
 
 The constants `ROWS` and `COLS` are available in the level script and
@@ -232,206 +226,129 @@ drawn.
 
 ### Invisible walls
 
-Invisible walls are created through the `InvWall` class.
+Invisible walls are created through the `InvWall` namespace.
 
 ```lua
 InvWall
-  -- Fields
-    InvWall.L -- a representation of the invisible walls (string)
-  -- Methods
-    InvWall:Wall(x, y)   -- create an invisible wall at (x, y)
-    InvWall:NoWall(x, y) -- clear (x, y) of any invisible wall
+  -- Functions
+    InvWall.SetAll(str)  -- a representation of the invisible walls (string)
+    InvWall.Wall(x, y)   -- create an invisible wall at (x, y)
+    InvWall.NoWall(x, y) -- clear (x, y) of any invisible wall
 ```
 
 Just like the floor layer, we represent invisible walls through a
 string.
 
 ```lua
-InvWall.L = "000000000000000000000"..
-            "000111111111111111000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000100000000000001000"..
-            "000111111111111111000"..
-            "000000000000000000000"
+InvWall.SetAll("                     "..
+               "   ***************   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   *             *   "..
+               "   ***************   "..
+               "                     ")
 ```
 
-Positions marked with a 0 indicate no invisible wall. A 1 creates an
+Positions marked with a ` ` indicate no invisible wall. A `*` creates an
 invisible wall at the indicated position.
 
 ### The Objects Layer
 
-The objects layer `Objects.L` works in a similar fashion to the floor
+The objects layer works in a similar fashion to the floor
 layer.
 
 ```lua
 Objects
-  -- Fields
-    Objects.L -- the objects layer as a string representation (string)
-  -- Methods
-    Objects:Register(obj, char) -- registers a character as an object
-    Objects:PlaceAt(obj, x, y)  -- places an object at position (x, y)
+  -- Functions
+    Objects.SetAll(str)         -- the objects layer as a string representation (string)
+    Objects.Register(obj, char) -- registers a character as an object
+    Objects.PlaceAt(obj, x, y)  -- places an object at position (x, y)
 ```
 
 The objects layer:
 
 ```lua
-Objects.L = "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "--------------b------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"..
-            "---------------------"
+Objects.SetAll("---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "--------------b------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------"..
+               "---------------------")
 ```
 
 ### Objects
 
-An object is a representation of an in-game object. It is a copy and a
+An object is a representation of an in-game object. It is a
 template of the real thing. We create objects by calling their
 constructors.
-
-Some objects may accept a colorifying argument. This will draw the
-object under a certain color scale. If you don't want to color over, use
-'white' instead. This will retain the object's original colorscale.
 
 #### Bucket
 
 ```
 // A Bucket. Stores liquid dropable content.
-Bucket(content, cnt_color)
-    content   - initial content of this bucket ['paint', 'water', 'empty']
-    cnt_color - color of contents [see /classes/color for a list of colors]
-```
-
-#### Obstacle
-
-```
-// An Obstacle. Doesn't allow player to move to this object's tile position.
-Obstacle(bg, key, d, c)
-    bg  - whether to draw the background (floor) image behind this object [boolean]
-    key - this object's reference key [string]
-    d   - delay if it's a sprite [float]
-    c   - color [string]
-```
-
-#### Dead
-
-```
-// A Dead. Terrible naming, I know. This is an object that kills the bot on touch (when bot reaches
-// this object's tile position.
-Dead(bg, key, bg, c, d)
-    bg  - whether to draw the background (floor) image behind this object [boolean]
-    key - a reference key either to a sprite or image [string]
-    c   - color to be used to color over this object [string]
-    d   - if key is a reference to a sprite, d is how fast the sprite should cycle (higher is faster) [float]
-```
-
-#### DeadSwitch
-
-```
-// A DeadSwitch. A Dead object that can be "switched" on (kill mode) or off (harmless mode).
-// Examples of DeadSwitches are Lava and Lasers.
-DeadSwitch(bg, key_on, d, c, img_off, bckt)
-    bg      - whether to draw the background (floor) image behind this object [boolean]
-    key_on  - reference key to either a sprite or image for when the DeadSwitch is "on" [string]
-    d       - if key is a reference to a sprite, d is how fast the sprite should cycle (higher is faster) [float]
-    c       - color to be used to color over this object [string]
-    key_off - reference key to an image for when the DeadSwitch is "off" (if nil or omitted, it just disappears) [string]
-    bckt    - whether this DeadSwitch can be turned off with a bucket's content (if omitted, false) [boolean]
+Bucket {
+    content - initial content of this bucket ['paint', 'water', 'empty']
+    color   - color of contents [see /classes/color for a list of colors]
+}
 ```
 
 #### Lava
 
 ```
 // Lava. It behaves just like real-world lava, in that if you throw water in it, it
-// instantly becomes a solid piece of rock. Lava is a DeadSwitch triggered by water.
-Lava()
-```
-
-#### Container
-
-```
-// A Container is an infinite source of water or paint.
-Container(bg, key, d, c, cnt, cnt_c)
-    bg    - whether to draw the background (floor) image behind this object [boolean]
-    key   - a reference key either to a sprite or image [string]
-    d     - if key is a reference to a sprite, d is how fast the sprite should cycle (higher is faster) [float]
-    c     - color to be used to color over this object [string]
-    cnt   - initial content of this bucket ['paint', 'water', 'empty']
-    cnt_c - color of contents [see /classes/color for a list of colors]
+// instantly becomes a solid piece of rock.
+Lava {}
 ```
 
 #### Console
 
 ```
-// A Console object is a computer that allows either input or output (but not both).
-Console(img, c, bg, data, n)
-    img  - key reference to an image [string]
-    c    - console color [string]
-    bg   - whether to draw the background (floor) image behind this object [boolean]
-    data - if data is nil, then this console accepts data and is classified as 'output'. Else, the
-           console is of type 'input', and the bot may take data from it. In this case, if data is
-           a function with return type array, then its internal data shall be the function's return
-           value. If data is an array, then this console's internal data shall be the array. [nil, func, table]
-    n    - how many entries should the console show above it [int]
+// A Console object is a computer that allows either input and/or output.
+Console {
+    color - console color
+    type  - type of console ['input', 'output', 'IO']
+    preview_numbers - how many numbers in the console to preview
+    data - console input data (when type is 'output', data must be nil or not specified)
+    dir - console's orientation ['north', 'east', 'south', 'west']
+}
 ```
 
-#### Emitter
+#### Wall
 
 ```
-// An emitter emits a constant stream of deadly laser to a certain direction until obstructed by something.
-// An emitter can be turned on or off by a console of the same color as its laser's color.
-Emitter(img, bg, c, r_key, r_bg, r_d, r_c)
-    img   - key reference to an image [string]
-    bg    - whether to draw the background (floor) image behind this object [boolean]
-    c     - this emitter's color [string]
-    r_key - laser ray's sprite reference key [string]
-    r_bg  - whether to draw the background (floor) image behind this ray [boolean]
-    r_d   - this laser ray's sprite delay [float]
-    r_c   - this laser ray's color [string]
-```
-
-### Game
-
-The `Game` namespace contains functions for handling game events, such
-as starting and ending a puzzle, a bot's death or an end of a tick.
-
-```
-Game
-  # Functions
-    Game.OnStart() - callback when puzzle starts
-    Game.OnEnd() - callback when player wins puzzle
-    Game.OnTurn() - callback when a tick ends
-    Game.OnDeath() - callback when a bot dies
+// A Wall
+Wall {
+    img - wall's image. If none is given, uses game's default wall image.
+}
 ```
 
 ### Bot
@@ -441,14 +358,14 @@ namespace.
 
 ```
 Bot
-  # Fields
-    Bot.Position - a table containing the initial position of the bot {x, y} (table)
-    Bot.Orientation - one of the following: "WEST", "NORTH", "EAST", "SOUTH" (string)
+  -- Functions
+    Bot.SetPosition(x, y) - a table containing the initial position of the bot {x, y} (pair of int)
+    Bot.SetOrientation(o) - one of the following: "WEST", "NORTH", "EAST", "SOUTH" (string)
 ```
 
 # Uploading a level to Steam Workshop
 
-This only works in the Steam version of the game. To upload a level to Steam Workshop, it must be a level you created inside the `/custom` directory.
+This only works in the Steam version of the game. To upload a level to Steam Workshop, it must be a level you created inside the `/custom` directory. An upload button next to your custom level will be available for uploading your level.
 You **must** create a `workshop.ini` file, this information will be used to upload your level to Steam.
 
 ```ini
