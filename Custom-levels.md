@@ -1,5 +1,3 @@
-**Note: Custom levels are still WIP in MarvInc and the API may change in a non-retrocompatible way until we release it as stable**
-
 Custom levels are puzzles made by the community. Marvellous Inc allows for easy
 level creation through the [Lua language](http://lua.org/). This guide
 aims to cover two main topics: how to install a user-made level from the
