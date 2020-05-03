@@ -216,8 +216,8 @@ through the `Floor.PlaceAt` method.
 ```lua
 Floor.Register("blood_splat_1", 'b')
 Floor.Register("blood_splat_2", 'd')
-Floor.PlaceAt('b', 0, 0)
-Floor.PlaceAt('d', ROWS-1, COLS-1)
+Floor.PlaceAt('b', 1, 1)
+Floor.PlaceAt('d', ROWS, COLS)
 ```
 
 See [this file](https://github.com/MarvellousSoft/MarvInc/blob/f9105b277d116095294797adc1c6f9148a417819/marv/setup.lua#L137-L148) for some pre-existing tile colors. The constants `ROWS` and `COLS` are available in the level script and
