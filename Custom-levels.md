@@ -208,6 +208,8 @@ Floor.Register("green_tile", '@')
 Floor.Register("blue_tile", '=')
 ```
 
+
+
 Alternatively, one may place specific tiles by giving their position
 through the `Floor.PlaceAt` method.
 
@@ -218,7 +220,7 @@ Floor.PlaceAt('b', 0, 0)
 Floor.PlaceAt('d', ROWS-1, COLS-1)
 ```
 
-The constants `ROWS` and `COLS` are available in the level script and
+See [this file](https://github.com/MarvellousSoft/MarvInc/blob/f9105b277d116095294797adc1c6f9148a417819/marv/setup.lua#L137-L148) for some pre-existing tile colors. The constants `ROWS` and `COLS` are available in the level script and
 returns the number of ROWS and COLS in the map.
 
 Any unregistered characters are assumed to be empty and will not be
