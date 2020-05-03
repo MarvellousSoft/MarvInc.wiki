@@ -153,7 +153,7 @@ levels. We do this by using the `Import` namespace.
 Import
   -- Functions
     Import.Image(key, path)     -- imports image path as key
-    Import:Tile(key, path)      -- imports a tile image path as key
+    Import.Tile(key, path)      -- imports a tile image path as key
 ```
 
 ### The Floor Layer
@@ -209,7 +209,7 @@ Floor.Register("blue_tile", '=')
 ```
 
 Alternatively, one may place specific tiles by giving their position
-through the `Floor:PlaceAt` method.
+through the `Floor.PlaceAt` method.
 
 ```lua
 Floor.Register("blood_splat_1", 'b')
